@@ -1,12 +1,12 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>A Little Message for Avni</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
 
 <style>
 * { box-sizing: border-box; }
@@ -15,9 +15,9 @@ body {
   margin: 0;
   min-height: 100vh;
   overflow-x: hidden;
-  background: radial-gradient(ellipse at top, #17243c 0%, #090d19 55%, #05070e 100%);
+  background: radial-gradient(ellipse at top,#17243c 0%,#090d19 55%,#05070e 100%);
   color: #e9e8ee;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'DM Sans',sans-serif;
   text-align: center;
 }
 
@@ -26,20 +26,19 @@ body {
   inset: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
-    radial-gradient(2px 2px at 80% 30%, #b8c9ff 99%, transparent),
-    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
-    radial-gradient(1px 1px at 70% 85%, white 99%, transparent),
-    radial-gradient(2px 2px at 20% 90%, #b8c9ff 99%, transparent),
-    radial-gradient(1px 1px at 90% 60%, white 99%, transparent);
+    radial-gradient(2px 2px at 10% 20%,white 99%,transparent),
+    radial-gradient(2px 2px at 80% 30%,#b8c9ff 99%,transparent),
+    radial-gradient(1px 1px at 40% 70%,white 99%,transparent),
+    radial-gradient(2px 2px at 70% 85%,white 99%,transparent),
+    radial-gradient(2px 2px at 20% 90%,#b8c9ff 99%,transparent);
   background-size: 250px 250px;
   opacity: .65;
-  animation: twinkle 5s ease-in-out infinite alternate;
+  animation: twinkle 5s infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: .3; }
-  to { opacity: .85; }
+  from {opacity:.3}
+  to {opacity:.9}
 }
 
 .moon {
@@ -50,197 +49,217 @@ body {
   height: 65px;
   border-radius: 50%;
   background: #e5e8f3;
-  box-shadow: 0 0 35px #c4d1ff55, 0 0 90px #8ba6ff22;
-  opacity: .8;
+  box-shadow: 0 0 35px #c4d1ff55;
 }
 
 .moon::after {
-  content: "";
-  position: absolute;
-  top: -8px;
-  left: 17px;
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #10182b;
+  content:"";
+  position:absolute;
+  top:-8px;
+  left:17px;
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  background:#10182b;
 }
 
 header {
-  padding: 35px 15px 0;
-  color: #aab6d4;
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
+  padding:35px 15px 0;
+  color:#aab6d4;
+  font-size:11px;
+  letter-spacing:5px;
+  text-transform:uppercase;
 }
 
+/* BIGGER AIRPLANE */
 .plane-scene {
-  position: relative;
-  height: 145px;
-  overflow: hidden;
-  margin-top: 15px;
+  position:relative;
+  height:190px;
+  overflow:hidden;
+  margin-top:15px;
 }
 
 .flight {
-  position: absolute;
-  top: 43px;
-  left: -360px;
-  display: flex;
-  align-items: center;
-  white-space: nowrap;
-  animation: fly 17s linear infinite;
+  position:absolute;
+  top:35px;
+  left:-600px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  white-space:nowrap;
+  animation:fly 18s linear infinite;
 }
 
 .banner {
-  padding: 8px 16px;
-  border: 1px solid #aab9dd77;
-  background: #17243ce8;
-  color: #e8eaf5;
-  font-family: 'Playfair Display', serif;
-  font-size: 14px;
-  letter-spacing: 2px;
-  box-shadow: 0 0 18px #aab9dd22;
+  padding:15px 25px;
+  border:2px solid #aab9dd99;
+  border-radius:5px;
+  background:#17243cf2;
+  color:#fff;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(20px,5vw,30px);
+  font-weight:600;
+  letter-spacing:3px;
+  box-shadow:0 0 25px #aab9dd44;
 }
 
 .plane {
-  font-size: 43px;
-  margin-left: 8px;
-  color: #e8eaf5;
-  transform: rotate(-5deg);
-  filter: drop-shadow(0 0 8px #b5c9ff88);
+  font-size:75px;
+  filter:drop-shadow(0 0 12px #b5c9ff99);
+  transform:rotate(-5deg);
 }
 
 @keyframes fly {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(100vw + 600px)); }
+  from {transform:translateX(0)}
+  to {transform:translateX(calc(100vw + 850px))}
 }
 
 main {
-  position: relative;
-  z-index: 2;
-  width: min(90%, 520px);
-  margin: 5px auto 70px;
+  position:relative;
+  z-index:2;
+  width:min(90%,520px);
+  margin:5px auto 70px;
 }
 
 h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 8vw, 48px);
-  font-weight: 500;
-  margin-bottom: 12px;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,8vw,48px);
+  font-weight:500;
+  margin-bottom:12px;
 }
 
 .subtitle {
-  color: #aab1c6;
-  font-size: 14px;
-  line-height: 1.8;
+  color:#aab1c6;
+  font-size:14px;
+  line-height:1.8;
 }
 
 .envelope {
-  margin: 45px auto 25px;
-  width: 155px;
-  height: 105px;
-  position: relative;
-  cursor: pointer;
-  background: #293957;
-  border-radius: 5px;
-  box-shadow: 0 10px 35px #0008, 0 0 25px #9eb7ff18;
-  transition: transform .3s;
+  margin:45px auto 25px;
+  width:155px;
+  height:105px;
+  position:relative;
+  cursor:pointer;
+  background:#293957;
+  border-radius:5px;
+  box-shadow:0 10px 35px #0008;
+  transition:transform .3s;
 }
 
-.envelope:hover { transform: translateY(-7px); }
+.envelope:hover {transform:translateY(-7px)}
 
 .envelope::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-left: 77px solid transparent;
-  border-right: 77px solid transparent;
-  border-top: 62px solid #465b7e;
-  z-index: 2;
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  border-left:77px solid transparent;
+  border-right:77px solid transparent;
+  border-top:62px solid #465b7e;
+  z-index:2;
 }
 
 .envelope::after {
-  content: "✦";
-  position: absolute;
-  top: 45px;
-  left: 68px;
-  font-size: 22px;
-  color: #dce4ff;
-  z-index: 3;
+  content:"✦";
+  position:absolute;
+  top:45px;
+  left:68px;
+  font-size:22px;
+  color:#dce4ff;
+  z-index:3;
 }
 
 .tap {
-  color: #9daac8;
-  font-size: 12px;
-  letter-spacing: 2px;
+  color:#9daac8;
+  font-size:12px;
+  letter-spacing:2px;
 }
 
 .message {
-  display: none;
-  padding: 30px 25px;
-  margin-top: 35px;
-  background: #111b2bd9;
-  border: 1px solid #9eafd933;
-  border-radius: 15px;
-  box-shadow: 0 15px 50px #0005;
-  animation: appear .8s ease;
+  display:none;
+  padding:30px 25px;
+  margin-top:35px;
+  background:#111b2bd9;
+  border:1px solid #9eafd933;
+  border-radius:15px;
+  box-shadow:0 15px 50px #0005;
+  animation:appear .8s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
 .message h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-size: 27px;
-  color: #e4e8f5;
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:27px;
 }
 
 .message p {
-  color: #c1c8d9;
-  font-size: 14px;
-  line-height: 2;
+  color:#c1c8d9;
+  font-size:14px;
+  line-height:2;
 }
 
 button {
-  margin-top: 20px;
-  padding: 12px 22px;
-  border: 1px solid #a9b9dc88;
-  border-radius: 30px;
-  background: #263653;
-  color: #f1f2f8;
-  font-family: inherit;
-  cursor: pointer;
-  transition: .3s;
+  margin-top:20px;
+  padding:13px 24px;
+  border:1px solid #a9b9dc88;
+  border-radius:30px;
+  background:#263653;
+  color:#f1f2f8;
+  font-family:inherit;
+  font-size:14px;
+  cursor:pointer;
+  transition:.3s;
 }
 
 button:hover {
-  background: #394d70;
-  box-shadow: 0 0 20px #9eafd933;
+  background:#394d70;
+  box-shadow:0 0 20px #9eafd955;
 }
 
 .signature {
-  display: none;
-  margin-top: 35px;
-  font-family: 'Playfair Display', serif;
-  font-size: 22px;
-  color: #dce3f7;
-  line-height: 1.9;
+  display:none;
+  margin-top:35px;
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  color:#dce3f7;
+  line-height:1.9;
+}
+
+.cookie-box {
+  display:none;
+  margin-top:25px;
+}
+
+.cookie {
+  font-size:55px;
+  margin-bottom:8px;
+}
+
+.accepted {
+  display:none;
+  margin-top:18px;
+  color:#dce3f7;
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  animation:appear .7s ease;
 }
 
 footer {
-  padding: 25px;
-  color: #68758f;
-  font-size: 11px;
-  letter-spacing: 2px;
+  padding:25px;
+  color:#68758f;
+  font-size:11px;
+  letter-spacing:2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
   }
 }
 </style>
@@ -294,15 +313,20 @@ footer {
       I hope someday things feel normal again.
     </p>
 
-    <button onclick="showEnding()">One last thing...</button>
+    <button onclick="showCookie()">One last thing...</button>
+
+    <div class="cookie-box" id="cookieBox">
+      <div class="cookie">🍪</div>
+      <p>A little cookie peace offering.</p>
+      <button onclick="acceptCookie()">Accept cookie 🍪</button>
+      <div class="accepted" id="accepted">
+        Cookie accepted! ♡<br>
+        Hope this brings a tiny smile.
+      </div>
+    </div>
   </section>
 
   <div class="signature" id="ending">
-    A little cookie for you 🍪<br>
-    <span style="font-size:14px;color:#aab6d4">
-      No pressure. Just a little peace offering.
-    </span>
-    <br><br>
     Avni ji 😭<br>
     <span style="font-size:15px">— from Akif ♡</span>
   </div>
@@ -312,13 +336,19 @@ footer {
 
 <script>
 function openLetter() {
-  document.getElementById("message").style.display = "block";
-  document.getElementById("tapText").style.display = "none";
-  document.querySelector(".envelope").style.display = "none";
+  document.getElementById("message").style.display="block";
+  document.getElementById("tapText").style.display="none";
+  document.querySelector(".envelope").style.display="none";
 }
 
-function showEnding() {
-  document.getElementById("ending").style.display = "block";
+function showCookie() {
+  document.getElementById("cookieBox").style.display="block";
+}
+
+function acceptCookie() {
+  document.getElementById("accepted").style.display="block";
+  document.querySelector("#cookieBox button").style.display="none";
+  document.getElementById("ending").style.display="block";
 }
 </script>
 
