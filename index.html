@@ -4,381 +4,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Note ♡</title>
+<title>A Little Message for Avni</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
+  margin: 0;
   min-height: 100vh;
-  background: #f8f6f1;
-  color: #403c36;
-  font-family: 'DM Sans', sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
   overflow-x: hidden;
+  background: radial-gradient(ellipse at top, #17243c 0%, #090d19 55%, #05070e 100%);
+  color: #e9e8ee;
+  font-family: 'DM Sans', sans-serif;
+  text-align: center;
 }
 
-.container {
-  width: 100%;
-  max-width: 510px;
-  text-align: center;
-  padding: 45px 30px;
-  background: #fffefa;
-  border: 1px solid #ebe7de;
-  border-radius: 22px;
-  box-shadow: 0 15px 50px #403c360d;
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 10% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 80% 30%, #b8c9ff 99%, transparent),
+    radial-gradient(1px 1px at 40% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 70% 85%, white 99%, transparent),
+    radial-gradient(2px 2px at 20% 90%, #b8c9ff 99%, transparent),
+    radial-gradient(1px 1px at 90% 60%, white 99%, transparent);
+  background-size: 250px 250px;
+  opacity: .65;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; }
+  to { opacity: .85; }
+}
+
+.moon {
+  position: fixed;
+  top: 55px;
+  right: 11%;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #e5e8f3;
+  box-shadow: 0 0 35px #c4d1ff55, 0 0 90px #8ba6ff22;
+  opacity: .8;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 17px;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #10182b;
+}
+
+header {
+  padding: 35px 15px 0;
+  color: #aab6d4;
+  font-size: 11px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+
+.plane-scene {
+  position: relative;
+  height: 145px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.flight {
+  position: absolute;
+  top: 43px;
+  left: -360px;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: fly 17s linear infinite;
+}
+
+.banner {
+  padding: 8px 16px;
+  border: 1px solid #aab9dd77;
+  background: #17243ce8;
+  color: #e8eaf5;
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  letter-spacing: 2px;
+  box-shadow: 0 0 18px #aab9dd22;
+}
+
+.plane {
+  font-size: 43px;
+  margin-left: 8px;
+  color: #e8eaf5;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 0 8px #b5c9ff88);
+}
+
+@keyframes fly {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(100vw + 600px)); }
+}
+
+main {
   position: relative;
   z-index: 2;
-  animation: appear 1s ease;
-}
-
-@keyframes appear {
-  from {opacity:0; transform:translateY(15px)}
-  to {opacity:1; transform:translateY(0)}
+  width: min(90%, 520px);
+  margin: 5px auto 70px;
 }
 
 h1 {
   font-family: 'Playfair Display', serif;
-  font-size: 42px;
+  font-size: clamp(32px, 8vw, 48px);
   font-weight: 500;
-  margin: 15px 0;
-}
-
-.small {
-  color: #a49a8d;
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
+  margin-bottom: 12px;
 }
 
 .subtitle {
-  color: #918b81;
+  color: #aab1c6;
   font-size: 14px;
-  line-height: 1.9;
+  line-height: 1.8;
 }
-
-.line {
-  width: 45px;
-  height: 1px;
-  background: #d9c9ba;
-  margin: 27px auto;
-}
-
-.message {
-  font-size: 14px;
-  line-height: 2;
-  color: #6d6961;
-  margin-bottom: 20px;
-}
-
-button {
-  background: #ded0c2;
-  border: none;
-  border-radius: 30px;
-  padding: 13px 25px;
-  color: #403a34;
-  font-family: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  transition: .3s;
-  margin-top: 12px;
-}
-
-button:hover {
-  background: #cbb8a7;
-  transform: translateY(-3px);
-}
-
-.hidden {
-  display: none;
-}
-
-.section {
-  animation: appear .8s ease;
-}
-
-/* Interactive envelope */
 
 .envelope {
-  width: 150px;
+  margin: 45px auto 25px;
+  width: 155px;
   height: 105px;
-  background: #e8d8c8;
   position: relative;
-  margin: 45px auto 35px;
   cursor: pointer;
+  background: #293957;
   border-radius: 5px;
+  box-shadow: 0 10px 35px #0008, 0 0 25px #9eb7ff18;
   transition: transform .3s;
-  box-shadow: 0 8px 20px #403c3615;
 }
 
-.envelope:hover {
-  transform: translateY(-5px);
-}
+.envelope:hover { transform: translateY(-7px); }
 
-.envelope:before {
+.envelope::before {
   content: "";
   position: absolute;
   top: 0;
   left: 0;
-  border-left: 75px solid transparent;
-  border-right: 75px solid transparent;
-  border-top: 60px solid #d4c0ad;
-  transform-origin: top;
-  transition: transform .6s;
+  border-left: 77px solid transparent;
+  border-right: 77px solid transparent;
+  border-top: 62px solid #465b7e;
   z-index: 2;
 }
 
-.envelope:after {
-  content: "♡";
+.envelope::after {
+  content: "✦";
   position: absolute;
-  top: 42px;
-  left: 64px;
-  color: #a88f7a;
-  font-size: 23px;
+  top: 45px;
+  left: 68px;
+  font-size: 22px;
+  color: #dce4ff;
   z-index: 3;
 }
 
-.envelope.open:before {
-  transform: rotateX(180deg);
+.tap {
+  color: #9daac8;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
-/* Floating stars */
-
-.star {
-  position: fixed;
-  color: #c9b7a5;
-  pointer-events: none;
-  z-index: 1;
-  animation: float 7s linear infinite;
-  opacity: 0;
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(100vh) rotate(0deg);
-    opacity: 0;
-  }
-  15% {opacity: .7}
-  85% {opacity: .7}
-  100% {
-    transform: translateY(-10vh) rotate(180deg);
-    opacity: 0;
-  }
-}
-
-.playful {
-  font-family: 'Playfair Display', serif;
-  font-size: 23px;
-  font-style: italic;
-  color: #a78d7b;
-  margin: 25px 0;
-}
-
-.footer {
+.message {
+  display: none;
+  padding: 30px 25px;
   margin-top: 35px;
-  font-size: 11px;
-  color: #aaa49a;
-  letter-spacing: 1px;
+  background: #111b2bd9;
+  border: 1px solid #9eafd933;
+  border-radius: 15px;
+  box-shadow: 0 15px 50px #0005;
+  animation: appear .8s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 500;
+  font-size: 27px;
+  color: #e4e8f5;
+}
+
+.message p {
+  color: #c1c8d9;
+  font-size: 14px;
+  line-height: 2;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 22px;
+  border: 1px solid #a9b9dc88;
+  border-radius: 30px;
+  background: #263653;
+  color: #f1f2f8;
+  font-family: inherit;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: #394d70;
+  box-shadow: 0 0 20px #9eafd933;
 }
 
 .signature {
+  display: none;
+  margin-top: 35px;
   font-family: 'Playfair Display', serif;
-  font-size: 27px;
-  font-style: italic;
-  color: #a78d7b;
-  margin-top: 30px;
+  font-size: 22px;
+  color: #dce3f7;
+  line-height: 1.9;
 }
 
-.from {
-  color: #aaa49a;
-  font-size: 12px;
-  margin-top: 10px;
+footer {
+  padding: 25px;
+  color: #68758f;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<div class="stars"></div>
+<div class="moon"></div>
 
-  <div class="small">A little something for you ♡</div>
+<header>A message beneath the stars</header>
 
-  <!-- FIRST SCREEN -->
-
-  <section id="first" class="section">
-
-    <h1>Hey, you.</h1>
-
-    <p class="subtitle">
-      There's something I'd like you to read.
-      I hope you have a little moment.
-    </p>
-
-    <div class="envelope" id="envelope"
-         onclick="openLetter()">
-    </div>
-
-    <p class="subtitle">
-      A little letter, just for you
-    </p>
-
-    <button onclick="openLetter()">
-      Open my letter →
-    </button>
-
-  </section>
-
-  <!-- SECOND SCREEN -->
-
-  <section id="second" class="hidden">
-
-    <h1>I'm sorry.</h1>
-
-    <div class="line"></div>
-
-    <p class="message">
-      I know things aren't quite right between us
-      at the moment, and I didn't want to leave
-      everything unsaid.
-    </p>
-
-    <p class="message">
-      I genuinely didn't want to upset you.
-      I understand that something I did or said
-      made you feel bad, and I'm sorry for that.
-    </p>
-
-    <p class="message">
-      I'm not here to justify myself or make excuses.
-      I just want you to know that I value our
-      friendship, and your feelings matter to me.
-    </p>
-
-    <p class="message">
-      I know a website can't magically fix everything,
-      but I wanted to make a little effort instead
-      of simply saying nothing.
-    </p>
-
-    <div class="playful">
-      So... I hope we can be okay again. :)
-    </div>
-
-    <p class="subtitle">
-      No pressure, take your time.
-    </p>
-
-    <button onclick="showFinal()">
-      One last thing →
-    </button>
-
-  </section>
-
-  <!-- FINAL SCREEN -->
-
-  <section id="third" class="hidden">
-
-    <h1>One last thing ♡</h1>
-
-    <div class="line"></div>
-
-    <p class="message">
-      Thank you for taking the time to read this.
-      I hope it brought a tiny smile to your face.
-    </p>
-
-    <div class="playful">
-      Okay, sending you a virtual cookie. 🍪
-    </div>
-
-    <button onclick="cookieSurprise()">
-      Accept cookie? :)
-    </button>
-
-    <p id="cookie" class="message hidden"
-       style="margin-top:25px">
-      🍪 Cookie delivered successfully!
-      <br>
-      Have a lovely day. ♡
-    </p>
-
-    <p class="subtitle" style="margin-top:20px">
-      Take care of yourself.
-    </p>
-
-    <div class="line"></div>
-
-    <div class="signature">
-      Avni ji 😭
-    </div>
-
-    <p class="from">
-      — from Akif ♡
-    </p>
-
-  </section>
-
-  <div class="footer">
-    MADE WITH A LITTLE EFFORT ♡
+<div class="plane-scene">
+  <div class="flight">
+    <div class="banner">AVNI, I'M SORRY ♡</div>
+    <div class="plane">✈</div>
   </div>
-
 </div>
 
+<main>
+  <h1>Some things deserve<br>another moment.</h1>
+
+  <p class="subtitle">
+    Somewhere between the stars,<br>
+    there's a little message waiting for you.
+  </p>
+
+  <div class="envelope" onclick="openLetter()"></div>
+  <div class="tap" id="tapText">TAP THE LETTER TO OPEN</div>
+
+  <section class="message" id="message">
+    <h2>Dear Avni,</h2>
+
+    <p>
+      I know things aren't quite right between us.<br>
+      And honestly, I don't like that things turned out this way.
+    </p>
+
+    <p>
+      I genuinely didn't want to upset you.<br>
+      If my words or actions hurt you, I'm truly sorry.
+    </p>
+
+    <p>
+      I'm not here to justify myself or force you to forgive me.<br>
+      I just wanted you to know that I regret upsetting you.
+    </p>
+
+    <p>
+      Take all the time you need.<br>
+      I hope someday things feel normal again.
+    </p>
+
+    <button onclick="showEnding()">One last thing...</button>
+  </section>
+
+  <div class="signature" id="ending">
+    A little cookie for you 🍪<br>
+    <span style="font-size:14px;color:#aab6d4">
+      No pressure. Just a little peace offering.
+    </span>
+    <br><br>
+    Avni ji 😭<br>
+    <span style="font-size:15px">— from Akif ♡</span>
+  </div>
+</main>
+
+<footer>WRITTEN UNDER THE SAME SKY ✦</footer>
+
 <script>
-
-// Floating stars
-for (let i = 0; i < 15; i++) {
-  const star = document.createElement('div');
-  star.className = 'star';
-  star.textContent = Math.random() > .5 ? '✦' : '✧';
-  star.style.left = Math.random() * 100 + 'vw';
-  star.style.animationDelay = Math.random() * 7 + 's';
-  star.style.animationDuration =
-    (5 + Math.random() * 5) + 's';
-  star.style.fontSize =
-    (10 + Math.random() * 10) + 'px';
-
-  document.body.appendChild(star);
-}
-
-// Open envelope
 function openLetter() {
-  document.getElementById('envelope')
-    .classList.add('open');
-
-  setTimeout(() => {
-    document.getElementById('first')
-      .classList.add('hidden');
-
-    document.getElementById('second')
-      .classList.remove('hidden');
-  }, 450);
+  document.getElementById("message").style.display = "block";
+  document.getElementById("tapText").style.display = "none";
+  document.querySelector(".envelope").style.display = "none";
 }
 
-// Final screen
-function showFinal() {
-  document.getElementById('second')
-    .classList.add('hidden');
-
-  document.getElementById('third')
-    .classList.remove('hidden');
+function showEnding() {
+  document.getElementById("ending").style.display = "block";
 }
-
-// Cookie surprise
-function cookieSurprise() {
-  document.getElementById('cookie')
-    .classList.remove('hidden');
-}
-
 </script>
 
 </body>
