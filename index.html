@@ -1,415 +1,159 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Message for Avni ♡</title>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<title>For Avni Ji 🌙</title>
 
 <style>
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  overflow-x: hidden;
-  background:
-    radial-gradient(ellipse at top, #e7ddce 0%, #f3eee5 55%, #e9dfd1 100%);
-  color: #29251f;
-  font-family: 'DM Sans', sans-serif;
-  text-align: center;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at bottom, #182747 0%, #080d20 65%, #030611 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Georgia, serif;
+  color: white;
 }
 
+/* Stars */
 .stars {
   position: fixed;
   inset: 0;
-  pointer-events: none;
   background-image:
-    radial-gradient(2px 2px at 10% 20%, #fff 99%, transparent),
-    radial-gradient(2px 2px at 80% 30%, #a99a83 99%, transparent),
-    radial-gradient(1px 1px at 40% 70%, #fff 99%, transparent),
-    radial-gradient(2px 2px at 70% 85%, #b6a68f 99%, transparent),
-    radial-gradient(2px 2px at 20% 90%, #fff 99%, transparent);
-  background-size: 250px 250px;
-  opacity: .65;
-  animation: twinkle 5s infinite alternate;
+    radial-gradient(1px 1px at 20% 30%, white 99%, transparent),
+    radial-gradient(1px 1px at 70% 20%, white 99%, transparent),
+    radial-gradient(2px 2px at 45% 70%, white 99%, transparent),
+    radial-gradient(1px 1px at 85% 65%, white 99%, transparent),
+    radial-gradient(1px 1px at 15% 80%, white 99%, transparent);
+  background-size: 180px 180px;
+  animation: twinkle 4s ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: .3; }
-  to { opacity: .85; }
+  from { opacity: .4; }
+  to { opacity: 1; }
 }
 
-.moon {
-  position: fixed;
-  top: 55px;
-  right: 11%;
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #fff8e9;
-  box-shadow: 0 0 35px #b7a98d77;
-}
-
-.moon::after {
-  content: "";
-  position: absolute;
-  top: -8px;
-  left: 17px;
-  width: 65px;
-  height: 65px;
-  border-radius: 50%;
-  background: #e9dfd1;
-}
-
-/* AIRPLANE SECTION */
-
-header {
-  padding: 35px 15px 0;
-  color: #81735f;
-  font-size: 11px;
-  letter-spacing: 5px;
-  text-transform: uppercase;
-}
-
-.plane-scene {
+/* Envelope */
+.scene {
   position: relative;
+  width: 280px;
   height: 190px;
-  overflow: hidden;
-  margin-top: 15px;
-}
-
-.flight {
-  position: absolute;
-  top: 35px;
-  left: -600px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  white-space: nowrap;
-  animation: fly 18s linear infinite;
-}
-
-.banner {
-  padding: 17px 25px;
-  border: 2px solid #76664f;
-  border-radius: 5px;
-  background: #302a25;
-  color: #fff6e8;
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(20px, 5vw, 30px);
-  font-weight: 600;
-  letter-spacing: 3px;
-  box-shadow: 0 0 25px #6d594433;
-}
-
-.plane {
-  font-size: 85px;
-  filter: drop-shadow(0 0 10px #7d705d66);
-  transform: rotate(-5deg);
-}
-
-@keyframes fly {
-  from { transform: translateX(0); }
-  to { transform: translateX(calc(100vw + 850px)); }
-}
-
-/* MAIN CONTENT */
-
-main {
-  position: relative;
-  z-index: 2;
-  width: min(90%, 520px);
-  margin: 5px auto 70px;
-}
-
-h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(32px, 8vw, 48px);
-  font-weight: 500;
-  margin-bottom: 12px;
-}
-
-.subtitle {
-  color: #817563;
-  font-size: 14px;
-  line-height: 1.8;
-}
-
-/* ENVELOPE */
-
-.envelope {
-  margin: 45px auto 25px;
-  width: 155px;
-  height: 105px;
-  position: relative;
-  cursor: pointer;
-  background: #514638;
-  border-radius: 5px;
-  box-shadow: 0 10px 35px #0002;
-  transition: transform .3s;
-}
-
-.envelope:hover {
-  transform: translateY(-7px);
-}
-
-.envelope::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-left: 77px solid transparent;
-  border-right: 77px solid transparent;
-  border-top: 62px solid #77664f;
-  z-index: 2;
-}
-
-.envelope::after {
-  content: "✦";
-  position: absolute;
-  top: 45px;
-  left: 68px;
-  font-size: 22px;
-  color: #fff0d5;
-  z-index: 3;
-}
-
-.tap {
-  color: #897b66;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-/* APOLOGY LETTER */
-
-.message {
-  display: none;
-  padding: 30px 25px;
-  margin-top: 35px;
-  background: #fffaf2dd;
-  border: 1px solid #b9a98e88;
-  border-radius: 15px;
-  box-shadow: 0 15px 50px #57432a18;
-  animation: appear .8s ease;
+  perspective: 900px;
+  animation: appear 2s ease forwards, float 4s ease-in-out 2s infinite;
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(40px) scale(.8); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-.message h2 {
-  font-family: 'Playfair Display', serif;
-  font-weight: 500;
-  font-size: 27px;
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
-.message p {
-  color: #625747;
-  font-size: 14px;
-  line-height: 2;
+.envelope {
+  position: absolute;
+  inset: 0;
+  background: #d8c6a5;
+  border-radius: 5px;
+  box-shadow: 0 15px 45px #0009;
 }
 
-/* BUTTONS */
-
-button {
-  margin-top: 20px;
-  padding: 13px 24px;
-  border: 1px solid #89775d;
-  border-radius: 30px;
-  background: #514638;
-  color: #fff8eb;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  transition: .3s;
+.front {
+  position: absolute;
+  inset: 0;
+  background: #eadcc2;
+  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  z-index: 3;
 }
 
-button:hover {
-  background: #75634b;
-  box-shadow: 0 0 20px #89775d44;
+.flap {
+  position: absolute;
+  inset: 0;
+  background: #cbb590;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform 1.5s ease;
+  z-index: 4;
 }
 
-/* COOKIE */
-
-.cookie-box {
-  display: none;
-  margin-top: 25px;
-  animation: appear .7s ease;
+.letter {
+  position: absolute;
+  width: 88%;
+  height: 150px;
+  left: 6%;
+  top: 10px;
+  background: #fffaf0;
+  border-radius: 3px;
+  z-index: 2;
+  transition: transform 2s ease;
 }
 
-.cookie {
-  font-size: 65px;
-  margin-bottom: 8px;
+.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
 }
 
-.accepted {
-  display: none;
-  margin-top: 18px;
-  color: #514638;
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  line-height: 1.8;
-  animation: appear .7s ease;
+.open .letter {
+  transform: translateY(-125px);
 }
 
-.signature {
-  display: none;
-  margin-top: 35px;
-  font-family: 'Playfair Display', serif;
-  font-size: 24px;
-  color: #514638;
-  line-height: 1.9;
-  animation: appear .8s ease;
-}
-
-footer {
-  padding: 25px;
-  color: #93846e;
-  font-size: 11px;
+#instruction {
+  position: absolute;
+  top: calc(50% + 140px);
+  width: 100%;
+  text-align: center;
+  color: #d8deef;
+  font-size: 15px;
   letter-spacing: 2px;
+  opacity: 0;
+  transition: opacity 1s ease;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+#instruction.show {
+  opacity: 1;
 }
+
 </style>
 </head>
 
 <body>
 
 <div class="stars"></div>
-<div class="moon"></div>
 
-<header>A message beneath the stars</header>
-
-<div class="plane-scene">
-  <div class="flight">
-    <div class="banner" id="planeText">AVNI, I'M SORRY ♡</div>
-    <div class="plane">✈</div>
+<div class="scene" id="scene">
+  <div class="envelope">
+    <div class="letter"></div>
+    <div class="flap"></div>
+    <div class="front"></div>
   </div>
 </div>
 
-<main>
-
-  <h1>Some things deserve<br>another moment.</h1>
-
-  <p class="subtitle">
-    Somewhere between the stars,<br>
-    there's a little message waiting for you.
-  </p>
-
-  <div class="envelope" onclick="openLetter()"></div>
-  <div class="tap" id="tapText">TAP THE LETTER TO OPEN</div>
-
-  <section class="message" id="message">
-
-    <h2>Dear Avni,</h2>
-
-    <p>
-      I know things aren't quite right between us.<br>
-      And honestly, I don't like that things turned out this way.
-    </p>
-
-    <p>
-      I genuinely didn't want to upset you.<br>
-      If my words or actions hurt you, I'm truly sorry.
-    </p>
-
-    <p>
-      I'm not here to justify myself or force you to forgive me.<br>
-      I just wanted you to know that I regret upsetting you.
-    </p>
-
-    <p>
-      Take all the time you need.<br>
-      I hope someday things feel normal again.
-    </p>
-
-    <button onclick="showCookie()">One last thing...</button>
-
-    <div class="cookie-box" id="cookieBox">
-
-      <div class="cookie">🍪</div>
-
-      <p>A little cookie peace offering.</p>
-
-      <button id="acceptButton" onclick="acceptCookie()">
-        Accept cookie 🍪
-      </button>
-
-      <div class="accepted" id="accepted">
-        Cookie accepted! ♡<br>
-        Hope this brings a tiny smile.
-      </div>
-
-    </div>
-
-  </section>
-
-  <div class="signature" id="ending">
-    Avni ji 😭<br>
-    <span style="font-size:15px">— from Akif ♡</span>
-  </div>
-
-</main>
-
-<footer>WRITTEN UNDER THE SAME SKY ✦</footer>
+<div id="instruction">A LITTLE SOMETHING FOR YOU ✦</div>
 
 <script>
+const scene = document.getElementById("scene");
+const instruction = document.getElementById("instruction");
 
-/* AIRPLANE MESSAGE CHANGE */
+setTimeout(() => {
+  scene.classList.add("open");
+}, 2500);
 
-const banner = document.getElementById("planeText");
-
-setInterval(() => {
-  banner.textContent = "MAAFI MALKIN 🙏";
-
-  setTimeout(() => {
-    banner.textContent = "AVNI, I'M SORRY ♡";
-  }, 9000);
-
-}, 18000);
-
-
-/* OPEN LETTER */
-
-function openLetter() {
-  document.getElementById("message").style.display = "block";
-  document.getElementById("tapText").style.display = "none";
-  document.querySelector(".envelope").style.display = "none";
-}
-
-
-/* SHOW COOKIE */
-
-function showCookie() {
-  document.getElementById("cookieBox").style.display = "block";
-}
-
-
-/* ACCEPT COOKIE */
-
-function acceptCookie() {
-  document.getElementById("accepted").style.display = "block";
-  document.getElementById("acceptButton").style.display = "none";
-  document.getElementById("ending").style.display = "block";
-}
-
+setTimeout(() => {
+  instruction.classList.add("show");
+}, 4700);
 </script>
 
 </body>
