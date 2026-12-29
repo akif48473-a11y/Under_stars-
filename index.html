@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Apology ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #f8f6f1;
+    color: #34332f;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+    padding: 45px 30px;
+    background: #fffefa;
+    border: 1px solid #ebe7de;
+    border-radius: 20px;
+    box-shadow: 0 15px 50px rgba(70,60,40,0.05);
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.small {
+    color: #a49a8d;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 8vw, 45px);
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #918b81;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.line {
+    width: 45px;
+    height: 1px;
+    background: #d9c9ba;
+    margin: 30px auto;
+}
+
+.message {
+    font-size: 14px;
+    line-height: 2;
+    color: #6d6961;
+    margin-bottom: 25px;
+}
+
+button {
+    background: #ded0c2;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 26px;
+    color: #403a34;
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #cbb8a7;
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none;
+}
+
+.second {
+    animation: appear 0.7s ease;
+}
+
+.playful {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-style: italic;
+    color: #a78d7b;
+    margin: 25px 0;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 11px;
+    color: #aaa49a;
+    letter-spacing: 1px;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <div class="small">A little something for you ♡</div>
+
+    <section id="first">
+        <h1>Hey, you.</h1>
+
+        <p class="subtitle">
+            I have a few things I'd like to say.
+            Nothing complicated, just something from the heart.
+        </p>
+
+        <div class="line"></div>
+
+        <p class="message">
+            I know things aren't quite right between us
+            at the moment, and I didn't want to leave
+            everything unsaid.
+        </p>
+
+        <button onclick="showMessage()">
+            Read my little message →
+        </button>
+    </section>
+
+    <section id="second" class="hidden">
+        <h1>I'm sorry.</h1>
+
+        <div class="line"></div>
+
+        <p class="message">
+            I genuinely didn't want to upset you.
+            I understand that something I did or said
+            made you feel bad, and I'm sorry for that.
+        </p>
+
+        <p class="message">
+            I'm not here to justify myself or make
+            excuses. I just want you to know that
+            I value our friendship, and your feelings
+            matter to me.
+        </p>
+
+        <p class="message">
+            I know a website can't magically fix
+            everything, but I wanted to make a little
+            effort instead of simply saying nothing.
+        </p>
+
+        <div class="playful">
+            So... can we be okay again? :)
+        </div>
+
+        <p class="subtitle">
+            No pressure, though. Take your time.
+        </p>
+
+        <div class="line"></div>
+
+        <button onclick="showFinal()">
+            One last thing →
+        </button>
+    </section>
+
+    <section id="third" class="hidden">
+        <h1>That's all. ♡</h1>
+
+        <div class="line"></div>
+
+        <p class="message">
+            I hope this made you smile, even a little.
+            And whenever you're ready, I'd be glad
+            to talk things out.
+        </p>
+
+        <div class="playful">
+            Also, don't stay angry forever, okay? :')
+        </div>
+
+        <p class="subtitle">
+            Take care of yourself.
+        </p>
+    </section>
+
+    <div class="footer">
+        MADE WITH A LITTLE EFFORT ♡
+    </div>
+
+</main>
+
+<script>
+function showMessage() {
+    document.getElementById('first').classList.add('hidden');
+    document.getElementById('second').classList.remove('hidden');
+}
+
+function showFinal() {
+    document.getElementById('second').classList.add('hidden');
+    document.getElementById('third').classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>
