@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,145 +14,567 @@
 }
 
 body {
-  height: 100vh;
+  min-height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse at bottom, #182747 0%, #080d20 65%, #030611 100%);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background: radial-gradient(ellipse at 50% 100%,
+    #192b50 0%, #0b1530 48%, #030713 100%);
   font-family: Georgia, serif;
   color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* Stars */
-.stars {
+/* NIGHT SKY */
+
+#sky {
   position: fixed;
   inset: 0;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, white 99%, transparent),
-    radial-gradient(1px 1px at 70% 20%, white 99%, transparent),
-    radial-gradient(2px 2px at 45% 70%, white 99%, transparent),
-    radial-gradient(1px 1px at 85% 65%, white 99%, transparent),
-    radial-gradient(1px 1px at 15% 80%, white 99%, transparent);
-  background-size: 180px 180px;
-  animation: twinkle 4s ease-in-out infinite alternate;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--duration) infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: .4; }
+  from { opacity: .2; }
   to { opacity: 1; }
 }
 
-/* Envelope */
-.scene {
-  position: relative;
-  width: 280px;
-  height: 190px;
-  perspective: 900px;
-  animation: appear 2s ease forwards, float 4s ease-in-out 2s infinite;
+.shooting-star {
+  position: absolute;
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, white, transparent);
+  transform: rotate(-35deg);
+  opacity: 0;
+  animation: shooting 7s linear infinite;
 }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(40px) scale(.8); }
+@keyframes shooting {
+  0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+  5% { opacity: 1; }
+  15% { opacity: 0; transform: translate(-250px,180px) rotate(-35deg); }
+  100% { opacity: 0; }
+}
+
+.moon {
+  position: fixed;
+  top: 9%;
+  right: 12%;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #fff7df;
+  box-shadow: 0 0 35px #fff5c477, 0 0 90px #dce7ff22;
+  opacity: .85;
+}
+
+/* MAIN */
+
+main {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 15px;
+}
+
+.heading {
+  position: absolute;
+  top: 17%;
+  text-align: center;
+  animation: fadeIn 2s ease both;
+}
+
+.heading small {
+  letter-spacing: 5px;
+  font-size: 10px;
+  color: #aebcda;
+}
+
+.heading h1 {
+  margin-top: 13px;
+  font-size: 27px;
+  font-weight: normal;
+  letter-spacing: 2px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ENVELOPE */
+
+.scene {
+  position: relative;
+  width: min(300px, 82vw);
+  height: 200px;
+  perspective: 1000px;
+  margin-top: 35px;
+  animation: envelopeEntrance 1.8s ease both, float 4s ease-in-out 2s infinite;
+}
+
+@keyframes envelopeEntrance {
+  from { opacity: 0; transform: translateY(45px) scale(.8); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
 }
 
 .envelope {
   position: absolute;
   inset: 0;
-  background: #d8c6a5;
+  background: #d2bd99;
   border-radius: 5px;
-  box-shadow: 0 15px 45px #0009;
+  box-shadow: 0 20px 65px #0009;
 }
 
-.front {
+.paper {
   position: absolute;
-  inset: 0;
-  background: #eadcc2;
-  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
-  z-index: 3;
+  left: 6%;
+  width: 88%;
+  height: 175px;
+  top: 12px;
+  background: #fffaf0;
+  border-radius: 3px;
+  z-index: 2;
+  transition: transform 2s cubic-bezier(.2,.7,.2,1);
 }
 
 .flap {
   position: absolute;
   inset: 0;
-  background: #cbb590;
-  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  background: #bfa77f;
+  clip-path: polygon(0 0,100% 0,50% 60%);
   transform-origin: top;
-  transition: transform 1.5s ease;
+  transition: transform 1.4s ease;
+  z-index: 5;
+}
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  background: #e6d5b8;
+  clip-path: polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
   z-index: 4;
 }
 
-.letter {
+.seal {
   position: absolute;
-  width: 88%;
-  height: 150px;
-  left: 6%;
-  top: 10px;
-  background: #fffaf0;
-  border-radius: 3px;
-  z-index: 2;
-  transition: transform 2s ease;
+  z-index: 6;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #8f4c58;
+  color: #fce8dc;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  transition: opacity .5s;
 }
 
-.open .flap {
+.scene.open .flap {
   transform: rotateX(180deg);
-  z-index: 1;
 }
 
-.open .letter {
+.scene.open .seal {
+  opacity: 0;
+}
+
+.scene.open .paper {
   transform: translateY(-125px);
 }
 
-#instruction {
-  position: absolute;
-  top: calc(50% + 140px);
-  width: 100%;
-  text-align: center;
-  color: #d8deef;
-  font-size: 15px;
-  letter-spacing: 2px;
+/* TAP PROMPT */
+
+#prompt {
+  margin-top: 85px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #c5d1e9;
   opacity: 0;
-  transition: opacity 1s ease;
+  transition: opacity 1s;
+  cursor: pointer;
 }
 
-#instruction.show {
+#prompt.visible {
   opacity: 1;
 }
 
+#prompt span {
+  display: block;
+  text-align: center;
+  font-size: 19px;
+  margin-bottom: 10px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { opacity: .4; transform: translateY(4px); }
+}
+
+/* MESSAGE */
+
+#letter {
+  display: none;
+  position: fixed;
+  z-index: 10;
+  width: min(440px, 91vw);
+  max-height: 78vh;
+  overflow-y: auto;
+  padding: 34px 27px;
+  background: #fffaf0;
+  color: #34313a;
+  border-radius: 4px;
+  box-shadow: 0 20px 80px #0009;
+  opacity: 0;
+  transform: translateY(20px) scale(.96);
+  transition: opacity 1s, transform 1s;
+}
+
+#letter.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+#letter h2 {
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 22px;
+  color: #38303a;
+}
+
+#typedText {
+  white-space: pre-wrap;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.cursor {
+  display: inline-block;
+  animation: blink .7s infinite;
+  color: #8f4c58;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.signature {
+  display: none;
+  text-align: right;
+  margin-top: 25px;
+  color: #80515b;
+  font-style: italic;
+  line-height: 1.8;
+  animation: fadeIn 2s ease;
+}
+
+#replay {
+  display: none;
+  margin: 25px auto 0;
+  padding: 11px 22px;
+  background: transparent;
+  border: 1px solid #b9a99a;
+  border-radius: 25px;
+  color: #51444a;
+  font-family: Georgia,serif;
+  cursor: pointer;
+}
+
+#replay:hover {
+  background: #eee5d8;
+}
+
+#music {
+  position: fixed;
+  z-index: 20;
+  bottom: 22px;
+  right: 20px;
+  background: #ffffff12;
+  color: #dce5fa;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-family: Georgia,serif;
+  font-size: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.footer {
+  position: fixed;
+  bottom: 25px;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  color: #8495b6;
+  font-size: 10px;
+  letter-spacing: 3px;
+  pointer-events: none;
+}
+
+@media(max-height:650px) {
+  .heading { top: 7%; }
+  .scene { transform: scale(.85); margin-top: 10px; }
+  #prompt { margin-top: 45px; }
+  #letter { max-height: 75vh; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
-
-<div class="scene" id="scene">
-  <div class="envelope">
-    <div class="letter"></div>
-    <div class="flap"></div>
-    <div class="front"></div>
-  </div>
+<div id="sky">
+  <div class="moon"></div>
+  <div class="shooting-star"></div>
 </div>
 
-<div id="instruction">A LITTLE SOMETHING FOR YOU ✦</div>
+<main>
+
+  <div class="heading">
+    <small>A LITTLE SOMETHING</small>
+    <h1>For Avni Ji</h1>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="envelope">
+      <div class="paper"></div>
+      <div class="flap"></div>
+      <div class="envelope-front"></div>
+      <div class="seal">✦</div>
+    </div>
+  </div>
+
+  <div id="prompt">
+    <span>↓</span>
+    TAP ANYWHERE TO READ
+  </div>
+
+</main>
+
+<div id="letter">
+  <h2>Dear Avni Ji,</h2>
+  <div id="typedText"></div><span class="cursor" id="cursor">|</span>
+
+  <div class="signature" id="signature">
+    Take care,<br>
+    Your friend 😭
+  </div>
+
+  <button id="replay" onclick="replayLetter()">↻ Read again</button>
+</div>
+
+<div class="footer">MADE WITH SINCERITY ✦</div>
+
+<button id="music" onclick="toggleMusic()">♫ Music: Off</button>
 
 <script>
+
+/* GENERATE STARS */
+
+const sky = document.getElementById("sky");
+
+for(let i=0; i<160; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+  const size = Math.random()*2+1;
+  star.style.width = size+"px";
+  star.style.height = size+"px";
+  star.style.left = Math.random()*100+"%";
+  star.style.top = Math.random()*100+"%";
+  star.style.setProperty("--duration",(2+Math.random()*4)+"s");
+  sky.appendChild(star);
+}
+
+/* LETTER TEXT */
+
+const apology = `I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭
+
+I never intended to hurt you or make things awkward between us. Sometimes I might joke around a little too much or say things without thinking, but that doesn't mean I don't value our friendship.
+
+I hope you know that I genuinely appreciate having you as a friend.
+
+So, please accept this little apology from me, Avni Ji. 😭
+
+No hard feelings, okay?`;
+
 const scene = document.getElementById("scene");
-const instruction = document.getElementById("instruction");
+const promptText = document.getElementById("prompt");
+const letter = document.getElementById("letter");
+const typedText = document.getElementById("typedText");
+const cursor = document.getElementById("cursor");
+const signature = document.getElementById("signature");
+const replay = document.getElementById("replay");
 
-setTimeout(() => {
+let opened = false;
+let typingTimer;
+
+const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
+
+/* ENVELOPE OPENING */
+
+async function openingSequence() {
+  await sleep(2500);
   scene.classList.add("open");
-}, 2500);
 
-setTimeout(() => {
-  instruction.classList.add("show");
-}, 4700);
+  await sleep(2400);
+  promptText.classList.add("visible");
+}
+
+openingSequence();
+
+/* TAP TO READ */
+
+document.addEventListener("click", function(e) {
+  if(e.target.closest("#music") || e.target.closest("#replay")) return;
+  if(opened) return;
+
+  if(!promptText.classList.contains("visible")) return;
+
+  opened = true;
+  promptText.style.display = "none";
+  scene.style.display = "none";
+
+  letter.style.display = "block";
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      letter.classList.add("visible");
+      startTyping();
+    });
+  });
+});
+
+/* TYPING EFFECT */
+
+function startTyping() {
+  let i = 0;
+
+  typedText.textContent = "";
+  cursor.style.display = "inline-block";
+  signature.style.display = "none";
+  replay.style.display = "none";
+
+  function type() {
+    if(i < apology.length) {
+      typedText.textContent += apology.charAt(i);
+      i++;
+
+      letter.scrollTop = letter.scrollHeight;
+      typingTimer = setTimeout(type,35);
+    } else {
+      cursor.style.display = "none";
+      signature.style.display = "block";
+      replay.style.display = "block";
+    }
+  }
+
+  type();
+}
+
+/* REPLAY */
+
+async function replayLetter() {
+  clearTimeout(typingTimer);
+
+  letter.classList.remove("visible");
+  await sleep(900);
+
+  letter.style.display = "none";
+  letter.classList.remove("visible");
+
+  scene.style.display = "block";
+  scene.classList.remove("open");
+
+  promptText.style.display = "block";
+  promptText.classList.remove("visible");
+
+  typedText.textContent = "";
+  signature.style.display = "none";
+  replay.style.display = "none";
+
+  opened = false;
+
+  await sleep(400);
+  scene.classList.add("open");
+  await sleep(2400);
+  promptText.classList.add("visible");
+}
+
+/* OPTIONAL AMBIENT MUSIC */
+
+let audioContext = null;
+let oscillators = [];
+let musicPlaying = false;
+
+function toggleMusic() {
+  const button = document.getElementById("music");
+
+  if(!audioContext) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    if(!AudioContext) {
+      button.textContent = "Music unavailable";
+      return;
+    }
+    audioContext = new AudioContext();
+  }
+
+  if(musicPlaying) {
+    oscillators.forEach(o => {
+      try { o.stop(); } catch(e) {}
+    });
+    oscillators = [];
+    musicPlaying = false;
+    button.textContent = "♫ Music: Off";
+    return;
+  }
+
+  audioContext.resume();
+
+  [130.81,164.81,196].forEach((frequency,index) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency;
+    gain.gain.value = 0.018;
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start();
+
+    oscillators.push(oscillator);
+  });
+
+  musicPlaying = true;
+  button.textContent = "♫ Music: On";
+}
+
 </script>
 
 </body>
