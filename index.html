@@ -1,112 +1,78 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Avni Ji 🌙</title>
+<title>A Little Apology 🌙</title>
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   min-height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 100%,
-    #192b50 0%, #0b1530 48%, #030713 100%);
+  background: radial-gradient(ellipse at bottom, #172b4b, #080f22 65%, #030711);
+  color: #f5eee6;
   font-family: Georgia, serif;
-  color: white;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
-/* NIGHT SKY */
-
-#sky {
-  position: fixed;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
+#sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 
 .star {
   position: absolute;
-  background: white;
+  width: 2px;
+  height: 2px;
   border-radius: 50%;
-  animation: twinkle var(--duration) infinite alternate;
+  background: white;
+  animation: twinkle var(--speed) ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: .2; }
-  to { opacity: 1; }
-}
-
-.shooting-star {
-  position: absolute;
-  width: 120px;
-  height: 1px;
-  background: linear-gradient(90deg, white, transparent);
-  transform: rotate(-35deg);
-  opacity: 0;
-  animation: shooting 7s linear infinite;
-}
-
-@keyframes shooting {
-  0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
-  5% { opacity: 1; }
-  15% { opacity: 0; transform: translate(-250px,180px) rotate(-35deg); }
-  100% { opacity: 0; }
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: .95; transform: scale(1.3); }
 }
 
 .moon {
-  position: fixed;
+  position: absolute;
+  width: 52px;
+  height: 52px;
   top: 9%;
   right: 12%;
-  width: 55px;
-  height: 55px;
   border-radius: 50%;
-  background: #fff7df;
-  box-shadow: 0 0 35px #fff5c477, 0 0 90px #dce7ff22;
-  opacity: .85;
+  background: #fff5d9;
+  box-shadow: 0 0 35px #fff2c755, 0 0 90px #d8e4ff22;
 }
 
-/* MAIN */
-
 main {
-  position: relative;
-  z-index: 2;
-  width: 100%;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 25px 15px;
+  position: relative;
+  padding: 20px;
 }
 
 .heading {
   position: absolute;
-  top: 17%;
+  top: 13%;
   text-align: center;
   animation: fadeIn 2s ease both;
 }
 
 .heading small {
   letter-spacing: 5px;
+  color: #a9bad5;
   font-size: 10px;
-  color: #aebcda;
 }
 
 .heading h1 {
   margin-top: 13px;
-  font-size: 27px;
   font-weight: normal;
   letter-spacing: 2px;
+  font-size: 27px;
 }
 
 @keyframes fadeIn {
@@ -114,139 +80,179 @@ main {
   to { opacity: 1; transform: translateY(0); }
 }
 
+/* PAPER PLANE */
+
+#planeArea {
+  position: fixed;
+  top: 30%;
+  left: -260px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  animation: planeFlight 7s ease-in-out 1.5s forwards;
+}
+
+.plane {
+  font-size: 42px;
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 0 9px #ffffff55);
+}
+
+.planeMessage {
+  font-size: 17px;
+  color: #fff0df;
+  text-shadow: 0 0 15px #fff5;
+}
+
+@keyframes planeFlight {
+  0% { left: -260px; opacity: 0; transform: translateY(25px) rotate(4deg); }
+  10% { opacity: 1; }
+  35% { transform: translateY(-15px) rotate(-2deg); }
+  70% { transform: translateY(12px) rotate(3deg); opacity: 1; }
+  100% { left: 115%; opacity: 0; transform: translateY(-20px); }
+}
+
 /* ENVELOPE */
 
 .scene {
+  width: min(310px, 84vw);
+  height: 205px;
   position: relative;
-  width: min(300px, 82vw);
-  height: 200px;
+  margin-top: 50px;
   perspective: 1000px;
-  margin-top: 35px;
-  animation: envelopeEntrance 1.8s ease both, float 4s ease-in-out 2s infinite;
+  animation: entrance 1.8s ease both, floating 4s ease-in-out 2s infinite;
 }
 
-@keyframes envelopeEntrance {
-  from { opacity: 0; transform: translateY(45px) scale(.8); }
+@keyframes entrance {
+  from { opacity: 0; transform: translateY(35px) scale(.85); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes float {
+@keyframes floating {
   0%,100% { translate: 0 0; }
-  50% { translate: 0 -9px; }
+  50% { translate: 0 -7px; }
 }
 
 .envelope {
   position: absolute;
   inset: 0;
-  background: #d2bd99;
-  border-radius: 5px;
-  box-shadow: 0 20px 65px #0009;
+  background: #c8ad86;
+  border-radius: 4px;
+  box-shadow: 0 22px 60px #0009;
 }
 
-.paper {
+/* Letter begins inside envelope */
+.innerLetter {
   position: absolute;
-  left: 6%;
   width: 88%;
   height: 175px;
+  left: 6%;
   top: 12px;
   background: #fffaf0;
   border-radius: 3px;
-  z-index: 2;
+  z-index: 1;
   transition: transform 2s cubic-bezier(.2,.7,.2,1);
 }
 
-.flap {
+/* Envelope folds */
+.leftFold, .rightFold, .bottomFold {
   position: absolute;
   inset: 0;
-  background: #bfa77f;
-  clip-path: polygon(0 0,100% 0,50% 60%);
-  transform-origin: top;
-  transition: transform 1.4s ease;
-  z-index: 5;
+  z-index: 3;
 }
 
-.envelope-front {
+.leftFold {
+  background: #e2cba8;
+  clip-path: polygon(0 0, 52% 50%, 0 100%);
+}
+
+.rightFold {
+  background: #d9c09a;
+  clip-path: polygon(100% 0, 48% 50%, 100% 100%);
+}
+
+.bottomFold {
+  background: #e9d6b6;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+/* Top flap opens backwards */
+.topFlap {
   position: absolute;
   inset: 0;
-  background: #e6d5b8;
-  clip-path: polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
-  z-index: 4;
+  background: #b89d76;
+  clip-path: polygon(0 0, 100% 0, 50% 59%);
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 1.5s ease;
+  z-index: 5;
 }
 
 .seal {
   position: absolute;
   z-index: 6;
-  top: 49%;
+  top: 52%;
   left: 50%;
   transform: translate(-50%,-50%);
   width: 34px;
   height: 34px;
-  border-radius: 50%;
-  background: #8f4c58;
-  color: #fce8dc;
   display: grid;
   place-items: center;
-  font-size: 17px;
-  transition: opacity .5s;
+  border-radius: 50%;
+  background: #854b57;
+  color: #fff0df;
+  box-shadow: 0 3px 9px #0003;
+  transition: opacity .4s;
 }
 
-.scene.open .flap {
-  transform: rotateX(180deg);
-}
-
-.scene.open .seal {
-  opacity: 0;
-}
-
-.scene.open .paper {
-  transform: translateY(-125px);
-}
-
-/* TAP PROMPT */
+.scene.open .topFlap { transform: rotateX(180deg); }
+.scene.open .seal { opacity: 0; }
+.scene.open .innerLetter { transform: translateY(-125px); }
 
 #prompt {
   margin-top: 85px;
-  font-size: 12px;
+  text-align: center;
+  font-size: 11px;
   letter-spacing: 3px;
-  color: #c5d1e9;
+  color: #c4d2e9;
   opacity: 0;
   transition: opacity 1s;
   cursor: pointer;
 }
 
-#prompt.visible {
-  opacity: 1;
-}
+#prompt.visible { opacity: 1; }
 
-#prompt span {
+.promptArrow {
+  font-size: 20px;
   display: block;
-  text-align: center;
-  font-size: 19px;
-  margin-bottom: 10px;
-  animation: pulse 1.5s infinite;
+  margin-bottom: 9px;
+  animation: bounce 1.5s infinite;
 }
 
-@keyframes pulse {
-  50% { opacity: .4; transform: translateY(4px); }
+@keyframes bounce {
+  50% { transform: translateY(5px); opacity: .5; }
 }
 
-/* MESSAGE */
+/* APOLOGY LETTER */
 
 #letter {
   display: none;
   position: fixed;
-  z-index: 10;
+  z-index: 12;
   width: min(440px, 91vw);
-  max-height: 78vh;
+  max-height: 79vh;
   overflow-y: auto;
   padding: 34px 27px;
-  background: #fffaf0;
-  color: #34313a;
   border-radius: 4px;
-  box-shadow: 0 20px 80px #0009;
+  background: #fffaf0;
+  color: #39343a;
+  box-shadow: 0 25px 90px #000b;
   opacity: 0;
-  transform: translateY(20px) scale(.96);
-  transition: opacity 1s, transform 1s;
+  transform: translateY(25px) scale(.96);
+  transition: opacity .9s, transform .9s;
 }
 
 #letter.visible {
@@ -258,7 +264,6 @@ main {
   font-size: 25px;
   font-weight: normal;
   margin-bottom: 22px;
-  color: #38303a;
 }
 
 #typedText {
@@ -268,74 +273,144 @@ main {
 }
 
 .cursor {
-  display: inline-block;
+  color: #985d67;
   animation: blink .7s infinite;
-  color: #8f4c58;
 }
 
-@keyframes blink {
-  50% { opacity: 0; }
-}
+@keyframes blink { 50% { opacity: 0; } }
 
 .signature {
   display: none;
   text-align: right;
-  margin-top: 25px;
-  color: #80515b;
-  font-style: italic;
   line-height: 1.8;
-  animation: fadeIn 2s ease;
+  color: #865660;
+  font-style: italic;
+  margin-top: 22px;
+  animation: fadeIn 1.5s ease;
+}
+
+/* COOKIE SECTION */
+
+#cookieSection {
+  display: none;
+  margin-top: 27px;
+  text-align: center;
+  animation: fadeIn 1.3s ease;
+}
+
+.cookieTitle {
+  font-size: 18px;
+  margin-bottom: 7px;
+}
+
+.cookieSub {
+  color: #81736f;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cookie {
+  position: relative;
+  margin: 20px auto;
+  width: 83px;
+  height: 83px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #f4c98c, #b87539 85%);
+  box-shadow: inset -6px -8px 12px #75401e55, 0 7px 15px #0002;
+  transition: transform .6s;
+}
+
+.chip {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #59331f;
+  border-radius: 50%;
+}
+
+.chip:nth-child(1) { top: 18px; left: 23px; }
+.chip:nth-child(2) { top: 48px; left: 17px; }
+.chip:nth-child(3) { top: 30px; left: 52px; }
+.chip:nth-child(4) { top: 58px; left: 49px; }
+.chip:nth-child(5) { top: 12px; left: 49px; }
+
+.cookie.bite {
+  transform: rotate(18deg) scale(.82);
+  clip-path: polygon(0 0,100% 0,100% 63%,82% 70%,76% 87%,59% 82%,48% 100%,0 100%);
+}
+
+.cookieButtons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 17px;
+}
+
+.cookieButtons button, #replay {
+  border: 1px solid #c8b8a8;
+  background: transparent;
+  color: #55464a;
+  padding: 11px 16px;
+  border-radius: 25px;
+  font-family: Georgia, serif;
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+
+.cookieButtons button:hover, #replay:hover {
+  background: #eee5d8;
+  transform: translateY(-2px);
+}
+
+#cookieResult {
+  display: none;
+  color: #80515b;
+  margin-top: 15px;
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 #replay {
   display: none;
-  margin: 25px auto 0;
-  padding: 11px 22px;
-  background: transparent;
-  border: 1px solid #b9a99a;
-  border-radius: 25px;
-  color: #51444a;
-  font-family: Georgia,serif;
-  cursor: pointer;
+  margin: 20px auto 0;
 }
 
-#replay:hover {
-  background: #eee5d8;
-}
+/* MUSIC AND FOOTER */
 
 #music {
   position: fixed;
   z-index: 20;
-  bottom: 22px;
-  right: 20px;
-  background: #ffffff12;
-  color: #dce5fa;
-  border: 1px solid #ffffff30;
-  border-radius: 30px;
+  right: 18px;
+  bottom: 20px;
   padding: 10px 15px;
-  cursor: pointer;
-  font-family: Georgia,serif;
+  border: 1px solid #ffffff35;
+  border-radius: 30px;
+  background: #ffffff12;
+  color: #e3eafa;
+  font-family: Georgia, serif;
   font-size: 12px;
+  cursor: pointer;
   backdrop-filter: blur(8px);
 }
 
 .footer {
   position: fixed;
-  bottom: 25px;
-  left: 0;
+  bottom: 26px;
   width: 100%;
   text-align: center;
-  color: #8495b6;
-  font-size: 10px;
+  color: #8293b2;
+  font-size: 9px;
   letter-spacing: 3px;
   pointer-events: none;
 }
 
-@media(max-height:650px) {
-  .heading { top: 7%; }
-  .scene { transform: scale(.85); margin-top: 10px; }
-  #prompt { margin-top: 45px; }
-  #letter { max-height: 75vh; }
+@media(max-height: 690px) {
+  .heading { top: 5%; }
+  .scene { margin-top: 25px; transform: scale(.85); }
+  #prompt { margin-top: 55px; }
+  #letter { max-height: 76vh; padding: 25px 22px; }
 }
 
 @media(prefers-reduced-motion: reduce) {
@@ -351,11 +426,14 @@ main {
 
 <div id="sky">
   <div class="moon"></div>
-  <div class="shooting-star"></div>
+</div>
+
+<div id="planeArea">
+  <div class="plane">✈</div>
+  <div class="planeMessage">Sorry Avni Ji 😭🙏</div>
 </div>
 
 <main>
-
   <div class="heading">
     <small>A LITTLE SOMETHING</small>
     <h1>For Avni Ji</h1>
@@ -363,21 +441,22 @@ main {
 
   <div class="scene" id="scene">
     <div class="envelope">
-      <div class="paper"></div>
-      <div class="flap"></div>
-      <div class="envelope-front"></div>
+      <div class="innerLetter"></div>
+      <div class="leftFold"></div>
+      <div class="rightFold"></div>
+      <div class="bottomFold"></div>
+      <div class="topFlap"></div>
       <div class="seal">✦</div>
     </div>
   </div>
 
   <div id="prompt">
-    <span>↓</span>
-    TAP ANYWHERE TO READ
+    <span class="promptArrow">↓</span>
+    TAP TO OPEN YOUR LETTER
   </div>
-
 </main>
 
-<div id="letter">
+<section id="letter">
   <h2>Dear Avni Ji,</h2>
   <div id="typedText"></div><span class="cursor" id="cursor">|</span>
 
@@ -386,32 +465,97 @@ main {
     Your friend 😭
   </div>
 
-  <button id="replay" onclick="replayLetter()">↻ Read again</button>
-</div>
+  <div id="cookieSection">
+    <div class="cookieTitle">A little cookie for you 🍪</div>
+    <div class="cookieSub">
+      Will you accept this apology cookie?
+    </div>
+
+    <div class="cookie" id="cookie">
+      <span class="chip"></span>
+      <span class="chip"></span>
+      <span class="chip"></span>
+      <span class="chip"></span>
+      <span class="chip"></span>
+    </div>
+
+    <div class="cookieButtons" id="cookieButtons">
+      <button onclick="chooseCookie('accepted')">Take the cookie 🍪</button>
+      <button onclick="chooseCookie('later')">Save it for later 🌷</button>
+    </div>
+
+    <div id="cookieResult"></div>
+  </div>
+
+  <button id="replay" onclick="replaySite()">↻ Read again</button>
+</section>
 
 <div class="footer">MADE WITH SINCERITY ✦</div>
-
-<button id="music" onclick="toggleMusic()">♫ Music: Off</button>
+<button id="music" onclick="toggleMusic()">♫ Piano: Off</button>
 
 <script>
-
-/* GENERATE STARS */
+/* STARS */
 
 const sky = document.getElementById("sky");
 
-for(let i=0; i<160; i++) {
+for(let i = 0; i < 170; i++) {
   const star = document.createElement("div");
   star.className = "star";
-  const size = Math.random()*2+1;
-  star.style.width = size+"px";
-  star.style.height = size+"px";
-  star.style.left = Math.random()*100+"%";
-  star.style.top = Math.random()*100+"%";
-  star.style.setProperty("--duration",(2+Math.random()*4)+"s");
+  const size = Math.random() * 2 + 1;
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.setProperty("--speed", (2 + Math.random() * 4) + "s");
   sky.appendChild(star);
 }
 
-/* LETTER TEXT */
+/* ENVELOPE SEQUENCE */
+
+const scene = document.getElementById("scene");
+const promptBox = document.getElementById("prompt");
+const letter = document.getElementById("letter");
+
+let opened = false;
+let typingTimer;
+
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function envelopeSequence() {
+  await wait(2300);
+  scene.classList.add("open");
+  await wait(2300);
+  promptBox.classList.add("visible");
+}
+
+envelopeSequence();
+
+/* PLANE */
+
+const planeArea = document.getElementById("planeArea");
+
+/* OPEN LETTER */
+
+promptBox.addEventListener("click", openLetter);
+
+async function openLetter() {
+  if(opened || !promptBox.classList.contains("visible")) return;
+
+  opened = true;
+  promptBox.style.display = "none";
+  scene.style.display = "none";
+
+  letter.style.display = "block";
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      letter.classList.add("visible");
+      startTyping();
+    });
+  });
+}
+
+/* APOLOGY TEXT */
 
 const apology = `I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭
 
@@ -423,158 +567,174 @@ So, please accept this little apology from me, Avni Ji. 😭
 
 No hard feelings, okay?`;
 
-const scene = document.getElementById("scene");
-const promptText = document.getElementById("prompt");
-const letter = document.getElementById("letter");
 const typedText = document.getElementById("typedText");
 const cursor = document.getElementById("cursor");
 const signature = document.getElementById("signature");
+const cookieSection = document.getElementById("cookieSection");
 const replay = document.getElementById("replay");
 
-let opened = false;
-let typingTimer;
-
-const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
-
-/* ENVELOPE OPENING */
-
-async function openingSequence() {
-  await sleep(2500);
-  scene.classList.add("open");
-
-  await sleep(2400);
-  promptText.classList.add("visible");
-}
-
-openingSequence();
-
-/* TAP TO READ */
-
-document.addEventListener("click", function(e) {
-  if(e.target.closest("#music") || e.target.closest("#replay")) return;
-  if(opened) return;
-
-  if(!promptText.classList.contains("visible")) return;
-
-  opened = true;
-  promptText.style.display = "none";
-  scene.style.display = "none";
-
-  letter.style.display = "block";
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      letter.classList.add("visible");
-      startTyping();
-    });
-  });
-});
-
-/* TYPING EFFECT */
-
 function startTyping() {
+  const chars = Array.from(apology);
   let i = 0;
 
   typedText.textContent = "";
   cursor.style.display = "inline-block";
-  signature.style.display = "none";
-  replay.style.display = "none";
 
   function type() {
-    if(i < apology.length) {
-      typedText.textContent += apology.charAt(i);
+    if(i < chars.length) {
+      typedText.textContent += chars[i];
       i++;
-
       letter.scrollTop = letter.scrollHeight;
-      typingTimer = setTimeout(type,35);
+      typingTimer = setTimeout(type, 36);
     } else {
       cursor.style.display = "none";
       signature.style.display = "block";
-      replay.style.display = "block";
+
+      setTimeout(() => {
+        cookieSection.style.display = "block";
+        replay.style.display = "block";
+        letter.scrollTop = letter.scrollHeight;
+      }, 1000);
     }
   }
 
   type();
 }
 
+/* COOKIE CHOICE */
+
+function chooseCookie(choice) {
+  const result = document.getElementById("cookieResult");
+  const buttons = document.getElementById("cookieButtons");
+  const cookie = document.getElementById("cookie");
+
+  buttons.style.display = "none";
+  result.style.display = "block";
+
+  if(choice === "accepted") {
+    cookie.classList.add("bite");
+    result.textContent = "A cookie accepted! Thank you, Avni Ji 🤍🍪";
+  } else {
+    result.textContent = "Your cookie will be waiting whenever you're ready. 🌷";
+  }
+
+  /*
+    RESPONSE CONNECTION:
+    This visual choice is shown on the page.
+    To receive her choice, connect a Google Form
+    using its prefilled responder link or a form backend.
+  */
+}
+
 /* REPLAY */
 
-async function replayLetter() {
+async function replaySite() {
   clearTimeout(typingTimer);
 
   letter.classList.remove("visible");
-  await sleep(900);
+  await wait(800);
 
   letter.style.display = "none";
-  letter.classList.remove("visible");
-
   scene.style.display = "block";
   scene.classList.remove("open");
 
-  promptText.style.display = "block";
-  promptText.classList.remove("visible");
+  promptBox.style.display = "block";
+  promptBox.classList.remove("visible");
 
   typedText.textContent = "";
   signature.style.display = "none";
+  cookieSection.style.display = "none";
   replay.style.display = "none";
+
+  document.getElementById("cookie").classList.remove("bite");
+  document.getElementById("cookieButtons").style.display = "flex";
+  document.getElementById("cookieResult").style.display = "none";
 
   opened = false;
 
-  await sleep(400);
+  await wait(500);
   scene.classList.add("open");
-  await sleep(2400);
-  promptText.classList.add("visible");
+  await wait(2300);
+  promptBox.classList.add("visible");
 }
 
-/* OPTIONAL AMBIENT MUSIC */
+/* SOFT PIANO-STYLE MELODY
+   Synthesized in the browser; no music file required. */
 
-let audioContext = null;
-let oscillators = [];
+let audioContext;
+let pianoTimer;
 let musicPlaying = false;
+let noteIndex = 0;
 
-function toggleMusic() {
+const melody = [
+  [261.63, 329.63, 392.00],
+  [293.66, 349.23, 440.00],
+  [246.94, 329.63, 392.00],
+  [261.63, 329.63, 392.00],
+  [220.00, 293.66, 349.23],
+  [246.94, 329.63, 392.00],
+  [196.00, 261.63, 329.63],
+  [220.00, 293.66, 349.23]
+];
+
+function playNote(frequency, startTime, duration) {
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = "triangle";
+  osc.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(0.0001, startTime);
+  gain.gain.exponentialRampToValueAtTime(0.045, startTime + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+
+  osc.start(startTime);
+  osc.stop(startTime + duration + 0.05);
+}
+
+function playPianoBar() {
+  if(!musicPlaying) return;
+
+  const chord = melody[noteIndex % melody.length];
+  const now = audioContext.currentTime;
+
+  chord.forEach((note, index) => {
+    playNote(note, now + index * 0.13, 1.8);
+  });
+
+  playNote(chord[0] / 2, now, 2.2);
+
+  noteIndex++;
+  pianoTimer = setTimeout(playPianoBar, 1900);
+}
+
+async function toggleMusic() {
   const button = document.getElementById("music");
 
   if(!audioContext) {
-    const AudioContext = window.AudioContext || window.webkitAudioContext;
-    if(!AudioContext) {
-      button.textContent = "Music unavailable";
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) {
+      button.textContent = "Piano unavailable";
       return;
     }
-    audioContext = new AudioContext();
+    audioContext = new AudioCtx();
   }
 
   if(musicPlaying) {
-    oscillators.forEach(o => {
-      try { o.stop(); } catch(e) {}
-    });
-    oscillators = [];
     musicPlaying = false;
-    button.textContent = "♫ Music: Off";
-    return;
+    clearTimeout(pianoTimer);
+    await audioContext.suspend();
+    button.textContent = "♫ Piano: Off";
+  } else {
+    await audioContext.resume();
+    musicPlaying = true;
+    button.textContent = "♫ Piano: On";
+    playPianoBar();
   }
-
-  audioContext.resume();
-
-  [130.81,164.81,196].forEach((frequency,index) => {
-    const oscillator = audioContext.createOscillator();
-    const gain = audioContext.createGain();
-
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
-    gain.gain.value = 0.018;
-
-    oscillator.connect(gain);
-    gain.connect(audioContext.destination);
-    oscillator.start();
-
-    oscillators.push(oscillator);
-  });
-
-  musicPlaying = true;
-  button.textContent = "♫ Music: On";
 }
-
 </script>
 
 </body>
