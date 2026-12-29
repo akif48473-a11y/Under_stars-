@@ -4,224 +4,381 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Apology ♡</title>
+<title>A Little Note ♡</title>
 
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 body {
-    min-height: 100vh;
-    background: #f8f6f1;
-    color: #34332f;
-    font-family: 'DM Sans', sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px;
+  min-height: 100vh;
+  background: #f8f6f1;
+  color: #403c36;
+  font-family: 'DM Sans', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+  overflow-x: hidden;
 }
 
 .container {
-    width: 100%;
-    max-width: 520px;
-    text-align: center;
-    padding: 45px 30px;
-    background: #fffefa;
-    border: 1px solid #ebe7de;
-    border-radius: 20px;
-    box-shadow: 0 15px 50px rgba(70,60,40,0.05);
-    animation: appear 1s ease;
+  width: 100%;
+  max-width: 510px;
+  text-align: center;
+  padding: 45px 30px;
+  background: #fffefa;
+  border: 1px solid #ebe7de;
+  border-radius: 22px;
+  box-shadow: 0 15px 50px #403c360d;
+  position: relative;
+  z-index: 2;
+  animation: appear 1s ease;
 }
 
 @keyframes appear {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.small {
-    color: #a49a8d;
-    font-size: 11px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    margin-bottom: 25px;
+  from {opacity:0; transform:translateY(15px)}
+  to {opacity:1; transform:translateY(0)}
 }
 
 h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(34px, 8vw, 45px);
-    font-weight: 500;
-    margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 500;
+  margin: 15px 0;
+}
+
+.small {
+  color: #a49a8d;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .subtitle {
-    color: #918b81;
-    font-size: 14px;
-    line-height: 1.8;
+  color: #918b81;
+  font-size: 14px;
+  line-height: 1.9;
 }
 
 .line {
-    width: 45px;
-    height: 1px;
-    background: #d9c9ba;
-    margin: 30px auto;
+  width: 45px;
+  height: 1px;
+  background: #d9c9ba;
+  margin: 27px auto;
 }
 
 .message {
-    font-size: 14px;
-    line-height: 2;
-    color: #6d6961;
-    margin-bottom: 25px;
+  font-size: 14px;
+  line-height: 2;
+  color: #6d6961;
+  margin-bottom: 20px;
 }
 
 button {
-    background: #ded0c2;
-    border: none;
-    border-radius: 30px;
-    padding: 13px 26px;
-    color: #403a34;
-    font-family: inherit;
-    font-size: 13px;
-    cursor: pointer;
-    transition: 0.3s;
+  background: #ded0c2;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  color: #403a34;
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s;
+  margin-top: 12px;
 }
 
 button:hover {
-    background: #cbb8a7;
-    transform: translateY(-2px);
+  background: #cbb8a7;
+  transform: translateY(-3px);
 }
 
 .hidden {
-    display: none;
+  display: none;
 }
 
-.second {
-    animation: appear 0.7s ease;
+.section {
+  animation: appear .8s ease;
+}
+
+/* Interactive envelope */
+
+.envelope {
+  width: 150px;
+  height: 105px;
+  background: #e8d8c8;
+  position: relative;
+  margin: 45px auto 35px;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: transform .3s;
+  box-shadow: 0 8px 20px #403c3615;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 75px solid transparent;
+  border-right: 75px solid transparent;
+  border-top: 60px solid #d4c0ad;
+  transform-origin: top;
+  transition: transform .6s;
+  z-index: 2;
+}
+
+.envelope:after {
+  content: "♡";
+  position: absolute;
+  top: 42px;
+  left: 64px;
+  color: #a88f7a;
+  font-size: 23px;
+  z-index: 3;
+}
+
+.envelope.open:before {
+  transform: rotateX(180deg);
+}
+
+/* Floating stars */
+
+.star {
+  position: fixed;
+  color: #c9b7a5;
+  pointer-events: none;
+  z-index: 1;
+  animation: float 7s linear infinite;
+  opacity: 0;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  15% {opacity: .7}
+  85% {opacity: .7}
+  100% {
+    transform: translateY(-10vh) rotate(180deg);
+    opacity: 0;
+  }
 }
 
 .playful {
-    font-family: 'Playfair Display', serif;
-    font-size: 23px;
-    font-style: italic;
-    color: #a78d7b;
-    margin: 25px 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-style: italic;
+  color: #a78d7b;
+  margin: 25px 0;
 }
 
 .footer {
-    margin-top: 35px;
-    font-size: 11px;
-    color: #aaa49a;
-    letter-spacing: 1px;
+  margin-top: 35px;
+  font-size: 11px;
+  color: #aaa49a;
+  letter-spacing: 1px;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  font-style: italic;
+  color: #a78d7b;
+  margin-top: 30px;
+}
+
+.from {
+  color: #aaa49a;
+  font-size: 12px;
+  margin-top: 10px;
 }
 </style>
 </head>
 
 <body>
 
-<main class="container">
+<div class="container">
 
-    <div class="small">A little something for you ♡</div>
+  <div class="small">A little something for you ♡</div>
 
-    <section id="first">
-        <h1>Hey, you.</h1>
+  <!-- FIRST SCREEN -->
 
-        <p class="subtitle">
-            I have a few things I'd like to say.
-            Nothing complicated, just something from the heart.
-        </p>
+  <section id="first" class="section">
 
-        <div class="line"></div>
+    <h1>Hey, you.</h1>
 
-        <p class="message">
-            I know things aren't quite right between us
-            at the moment, and I didn't want to leave
-            everything unsaid.
-        </p>
+    <p class="subtitle">
+      There's something I'd like you to read.
+      I hope you have a little moment.
+    </p>
 
-        <button onclick="showMessage()">
-            Read my little message →
-        </button>
-    </section>
-
-    <section id="second" class="hidden">
-        <h1>I'm sorry.</h1>
-
-        <div class="line"></div>
-
-        <p class="message">
-            I genuinely didn't want to upset you.
-            I understand that something I did or said
-            made you feel bad, and I'm sorry for that.
-        </p>
-
-        <p class="message">
-            I'm not here to justify myself or make
-            excuses. I just want you to know that
-            I value our friendship, and your feelings
-            matter to me.
-        </p>
-
-        <p class="message">
-            I know a website can't magically fix
-            everything, but I wanted to make a little
-            effort instead of simply saying nothing.
-        </p>
-
-        <div class="playful">
-            So... can we be okay again? :)
-        </div>
-
-        <p class="subtitle">
-            No pressure, though. Take your time.
-        </p>
-
-        <div class="line"></div>
-
-        <button onclick="showFinal()">
-            One last thing →
-        </button>
-    </section>
-
-    <section id="third" class="hidden">
-        <h1>That's all. ♡</h1>
-
-        <div class="line"></div>
-
-        <p class="message">
-            I hope this made you smile, even a little.
-            And whenever you're ready, I'd be glad
-            to talk things out.
-        </p>
-
-        <div class="playful">
-            Also, don't stay angry forever, okay? :')
-        </div>
-
-        <p class="subtitle">
-            Take care of yourself.
-        </p>
-    </section>
-
-    <div class="footer">
-        MADE WITH A LITTLE EFFORT ♡
+    <div class="envelope" id="envelope"
+         onclick="openLetter()">
     </div>
 
-</main>
+    <p class="subtitle">
+      A little letter, just for you
+    </p>
+
+    <button onclick="openLetter()">
+      Open my letter →
+    </button>
+
+  </section>
+
+  <!-- SECOND SCREEN -->
+
+  <section id="second" class="hidden">
+
+    <h1>I'm sorry.</h1>
+
+    <div class="line"></div>
+
+    <p class="message">
+      I know things aren't quite right between us
+      at the moment, and I didn't want to leave
+      everything unsaid.
+    </p>
+
+    <p class="message">
+      I genuinely didn't want to upset you.
+      I understand that something I did or said
+      made you feel bad, and I'm sorry for that.
+    </p>
+
+    <p class="message">
+      I'm not here to justify myself or make excuses.
+      I just want you to know that I value our
+      friendship, and your feelings matter to me.
+    </p>
+
+    <p class="message">
+      I know a website can't magically fix everything,
+      but I wanted to make a little effort instead
+      of simply saying nothing.
+    </p>
+
+    <div class="playful">
+      So... I hope we can be okay again. :)
+    </div>
+
+    <p class="subtitle">
+      No pressure, take your time.
+    </p>
+
+    <button onclick="showFinal()">
+      One last thing →
+    </button>
+
+  </section>
+
+  <!-- FINAL SCREEN -->
+
+  <section id="third" class="hidden">
+
+    <h1>One last thing ♡</h1>
+
+    <div class="line"></div>
+
+    <p class="message">
+      Thank you for taking the time to read this.
+      I hope it brought a tiny smile to your face.
+    </p>
+
+    <div class="playful">
+      Okay, sending you a virtual cookie. 🍪
+    </div>
+
+    <button onclick="cookieSurprise()">
+      Accept cookie? :)
+    </button>
+
+    <p id="cookie" class="message hidden"
+       style="margin-top:25px">
+      🍪 Cookie delivered successfully!
+      <br>
+      Have a lovely day. ♡
+    </p>
+
+    <p class="subtitle" style="margin-top:20px">
+      Take care of yourself.
+    </p>
+
+    <div class="line"></div>
+
+    <div class="signature">
+      Avni ji 😭
+    </div>
+
+    <p class="from">
+      — from Akif ♡
+    </p>
+
+  </section>
+
+  <div class="footer">
+    MADE WITH A LITTLE EFFORT ♡
+  </div>
+
+</div>
 
 <script>
-function showMessage() {
-    document.getElementById('first').classList.add('hidden');
-    document.getElementById('second').classList.remove('hidden');
+
+// Floating stars
+for (let i = 0; i < 15; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.textContent = Math.random() > .5 ? '✦' : '✧';
+  star.style.left = Math.random() * 100 + 'vw';
+  star.style.animationDelay = Math.random() * 7 + 's';
+  star.style.animationDuration =
+    (5 + Math.random() * 5) + 's';
+  star.style.fontSize =
+    (10 + Math.random() * 10) + 'px';
+
+  document.body.appendChild(star);
 }
 
-function showFinal() {
-    document.getElementById('second').classList.add('hidden');
-    document.getElementById('third').classList.remove('hidden');
+// Open envelope
+function openLetter() {
+  document.getElementById('envelope')
+    .classList.add('open');
+
+  setTimeout(() => {
+    document.getElementById('first')
+      .classList.add('hidden');
+
+    document.getElementById('second')
+      .classList.remove('hidden');
+  }, 450);
 }
+
+// Final screen
+function showFinal() {
+  document.getElementById('second')
+    .classList.add('hidden');
+
+  document.getElementById('third')
+    .classList.remove('hidden');
+}
+
+// Cookie surprise
+function cookieSurprise() {
+  document.getElementById('cookie')
+    .classList.remove('hidden');
+}
+
 </script>
 
 </body>
