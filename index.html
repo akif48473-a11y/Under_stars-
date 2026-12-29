@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little Apology 🌙</title>
+<title>For Avni Ji 🌙</title>
 
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -13,8 +13,8 @@
 body {
   min-height: 100vh;
   overflow: hidden;
-  background: radial-gradient(ellipse at bottom, #172b4b, #080f22 65%, #030711);
-  color: #f5eee6;
+  background: radial-gradient(ellipse at bottom, #192e50, #080f22 65%, #030711);
+  color: #f8eee3;
   font-family: Georgia, serif;
 }
 
@@ -22,27 +22,25 @@ body {
 
 .star {
   position: absolute;
-  width: 2px;
-  height: 2px;
   border-radius: 50%;
   background: white;
   animation: twinkle var(--speed) ease-in-out infinite alternate;
 }
 
 @keyframes twinkle {
-  from { opacity: .15; transform: scale(.7); }
-  to { opacity: .95; transform: scale(1.3); }
+  from { opacity: .15; }
+  to { opacity: .95; }
 }
 
 .moon {
   position: absolute;
-  width: 52px;
-  height: 52px;
+  width: 55px;
+  height: 55px;
   top: 9%;
   right: 12%;
   border-radius: 50%;
-  background: #fff5d9;
-  box-shadow: 0 0 35px #fff2c755, 0 0 90px #d8e4ff22;
+  background: #fff5dc;
+  box-shadow: 0 0 35px #fff2c866, 0 0 90px #d8e4ff22;
 }
 
 main {
@@ -70,9 +68,9 @@ main {
 
 .heading h1 {
   margin-top: 13px;
+  font-size: 27px;
   font-weight: normal;
   letter-spacing: 2px;
-  font-size: 27px;
 }
 
 @keyframes fadeIn {
@@ -84,19 +82,19 @@ main {
 
 #planeArea {
   position: fixed;
-  top: 30%;
-  left: -260px;
+  top: 31%;
+  left: -300px;
   z-index: 8;
   display: flex;
   align-items: center;
   gap: 13px;
   white-space: nowrap;
   pointer-events: none;
-  animation: planeFlight 7s ease-in-out 1.5s forwards;
+  animation: planeFlight 8s ease-in-out 1.5s forwards;
 }
 
 .plane {
-  font-size: 42px;
+  font-size: 43px;
   transform: rotate(-12deg);
   filter: drop-shadow(0 0 9px #ffffff55);
 }
@@ -108,21 +106,21 @@ main {
 }
 
 @keyframes planeFlight {
-  0% { left: -260px; opacity: 0; transform: translateY(25px) rotate(4deg); }
+  0% { left: -300px; opacity: 0; transform: translateY(20px); }
   10% { opacity: 1; }
-  35% { transform: translateY(-15px) rotate(-2deg); }
-  70% { transform: translateY(12px) rotate(3deg); opacity: 1; }
+  35% { transform: translateY(-18px); }
+  70% { transform: translateY(12px); opacity: 1; }
   100% { left: 115%; opacity: 0; transform: translateY(-20px); }
 }
 
 /* ENVELOPE */
 
 .scene {
+  position: relative;
   width: min(310px, 84vw);
   height: 205px;
-  position: relative;
-  margin-top: 50px;
   perspective: 1000px;
+  margin-top: 50px;
   animation: entrance 1.8s ease both, floating 4s ease-in-out 2s infinite;
 }
 
@@ -144,7 +142,6 @@ main {
   box-shadow: 0 22px 60px #0009;
 }
 
-/* Letter begins inside envelope */
 .innerLetter {
   position: absolute;
   width: 88%;
@@ -157,7 +154,6 @@ main {
   transition: transform 2s cubic-bezier(.2,.7,.2,1);
 }
 
-/* Envelope folds */
 .leftFold, .rightFold, .bottomFold {
   position: absolute;
   inset: 0;
@@ -179,7 +175,6 @@ main {
   clip-path: polygon(0 100%, 50% 48%, 100% 100%);
 }
 
-/* Top flap opens backwards */
 .topFlap {
   position: absolute;
   inset: 0;
@@ -204,13 +199,14 @@ main {
   border-radius: 50%;
   background: #854b57;
   color: #fff0df;
-  box-shadow: 0 3px 9px #0003;
   transition: opacity .4s;
 }
 
 .scene.open .topFlap { transform: rotateX(180deg); }
 .scene.open .seal { opacity: 0; }
 .scene.open .innerLetter { transform: translateY(-125px); }
+
+/* PROMPT */
 
 #prompt {
   margin-top: 85px;
@@ -226,8 +222,8 @@ main {
 #prompt.visible { opacity: 1; }
 
 .promptArrow {
-  font-size: 20px;
   display: block;
+  font-size: 20px;
   margin-bottom: 9px;
   animation: bounce 1.5s infinite;
 }
@@ -236,14 +232,14 @@ main {
   50% { transform: translateY(5px); opacity: .5; }
 }
 
-/* APOLOGY LETTER */
+/* LETTER */
 
 #letter {
   display: none;
   position: fixed;
   z-index: 12;
   width: min(440px, 91vw);
-  max-height: 79vh;
+  max-height: 80vh;
   overflow-y: auto;
   padding: 34px 27px;
   border-radius: 4px;
@@ -289,7 +285,7 @@ main {
   animation: fadeIn 1.5s ease;
 }
 
-/* COOKIE SECTION */
+/* COOKIE */
 
 #cookieSection {
   display: none;
@@ -298,10 +294,7 @@ main {
   animation: fadeIn 1.3s ease;
 }
 
-.cookieTitle {
-  font-size: 18px;
-  margin-bottom: 7px;
-}
+.cookieTitle { font-size: 18px; margin-bottom: 7px; }
 
 .cookieSub {
   color: #81736f;
@@ -315,8 +308,7 @@ main {
   width: 83px;
   height: 83px;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 30% 30%, #f4c98c, #b87539 85%);
+  background: radial-gradient(circle at 30% 30%, #f4c98c, #b87539 85%);
   box-shadow: inset -6px -8px 12px #75401e55, 0 7px 15px #0002;
   transition: transform .6s;
 }
@@ -377,7 +369,7 @@ main {
   margin: 20px auto 0;
 }
 
-/* MUSIC AND FOOTER */
+/* MUSIC */
 
 #music {
   position: fixed;
@@ -479,6 +471,11 @@ main {
       <span class="chip"></span>
     </div>
 
+    <div class="cookieSub">
+      Your choice will open a short form.
+      Press Submit to send it to me. 🤍
+    </div>
+
     <div class="cookieButtons" id="cookieButtons">
       <button onclick="chooseCookie('accepted')">Take the cookie 🍪</button>
       <button onclick="chooseCookie('later')">Save it for later 🌷</button>
@@ -510,7 +507,7 @@ for(let i = 0; i < 170; i++) {
   sky.appendChild(star);
 }
 
-/* ENVELOPE SEQUENCE */
+/* ENVELOPE */
 
 const scene = document.getElementById("scene");
 const promptBox = document.getElementById("prompt");
@@ -530,21 +527,14 @@ async function envelopeSequence() {
 
 envelopeSequence();
 
-/* PLANE */
-
-const planeArea = document.getElementById("planeArea");
-
-/* OPEN LETTER */
-
 promptBox.addEventListener("click", openLetter);
 
-async function openLetter() {
+function openLetter() {
   if(opened || !promptBox.classList.contains("visible")) return;
 
   opened = true;
   promptBox.style.display = "none";
   scene.style.display = "none";
-
   letter.style.display = "block";
 
   requestAnimationFrame(() => {
@@ -555,7 +545,7 @@ async function openLetter() {
   });
 }
 
-/* APOLOGY TEXT */
+/* APOLOGY */
 
 const apology = `I just wanted to say I'm genuinely sorry if I've ever said or done anything that upset you. 😭
 
@@ -576,7 +566,6 @@ const replay = document.getElementById("replay");
 function startTyping() {
   const chars = Array.from(apology);
   let i = 0;
-
   typedText.textContent = "";
   cursor.style.display = "inline-block";
 
@@ -601,7 +590,13 @@ function startTyping() {
   type();
 }
 
-/* COOKIE CHOICE */
+/* GOOGLE FORM LINKS */
+
+const acceptLink =
+"https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8D%AA+I'll+accept+it!";
+
+const laterLink =
+"https://docs.google.com/forms/d/e/1FAIpQLSeNv6g7zwhj_Sx1RnelZlpGbxbDf50gRmFOul1UDBucXYcgfA/viewform?usp=pp_url&entry.1274206536=%F0%9F%8C%B7+Save+it+for+later...";
 
 function chooseCookie(choice) {
   const result = document.getElementById("cookieResult");
@@ -614,16 +609,11 @@ function chooseCookie(choice) {
   if(choice === "accepted") {
     cookie.classList.add("bite");
     result.textContent = "A cookie accepted! Thank you, Avni Ji 🤍🍪";
+    window.open(acceptLink, "_blank", "noopener,noreferrer");
   } else {
     result.textContent = "Your cookie will be waiting whenever you're ready. 🌷";
+    window.open(laterLink, "_blank", "noopener,noreferrer");
   }
-
-  /*
-    RESPONSE CONNECTION:
-    This visual choice is shown on the page.
-    To receive her choice, connect a Google Form
-    using its prefilled responder link or a form backend.
-  */
 }
 
 /* REPLAY */
@@ -658,8 +648,7 @@ async function replaySite() {
   promptBox.classList.add("visible");
 }
 
-/* SOFT PIANO-STYLE MELODY
-   Synthesized in the browser; no music file required. */
+/* SOFT PIANO */
 
 let audioContext;
 let pianoTimer;
@@ -667,14 +656,14 @@ let musicPlaying = false;
 let noteIndex = 0;
 
 const melody = [
-  [261.63, 329.63, 392.00],
-  [293.66, 349.23, 440.00],
-  [246.94, 329.63, 392.00],
-  [261.63, 329.63, 392.00],
-  [220.00, 293.66, 349.23],
-  [246.94, 329.63, 392.00],
-  [196.00, 261.63, 329.63],
-  [220.00, 293.66, 349.23]
+  [261.63,329.63,392.00],
+  [293.66,349.23,440.00],
+  [246.94,329.63,392.00],
+  [261.63,329.63,392.00],
+  [220.00,293.66,349.23],
+  [246.94,329.63,392.00],
+  [196.00,261.63,329.63],
+  [220.00,293.66,349.23]
 ];
 
 function playNote(frequency, startTime, duration) {
@@ -701,7 +690,7 @@ function playPianoBar() {
   const chord = melody[noteIndex % melody.length];
   const now = audioContext.currentTime;
 
-  chord.forEach((note, index) => {
+  chord.forEach((note,index) => {
     playNote(note, now + index * 0.13, 1.8);
   });
 
